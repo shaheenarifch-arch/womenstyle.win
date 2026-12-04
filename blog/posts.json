@@ -62,5 +62,55 @@
     "google_quality_passed": true,
     "eeat_score": 100,
     "seo_aeo_score": 9.85
+  },
+  {
+    "keyword": "how to style curly wigs without frizz",
+    "title": "How to Style Curly Wigs Without Frizz (Step-by-Step)",
+    "description": "Learn how to style curly wigs without frizz using simple prep, the right products, and techniques that keep curls defined and frizz-free all day long.",
+    "file": "how-to-style-curly-wigs-without-frizz.html",
+    "date": "2026-11-08",
+    "archetype": "how_to",
+    "archetype_confidence": 0.85,
+    "risk_level": "low",
+    "requires_human_review": false,
+    "google_quality_passed": true,
+    "eeat_score": 100,
+    "seo_aeo_score": 9.4
+  },
+  {
+    "keyword": "best tote bags for work",
+    "title": "Best Tote Bags for Work: Top Picks and Buying Tips",
+    "description": "Discover the best tote bags for work, including structured everyday totes and personalized canvas options, plus tips on size, straps, and organization.",
+    "file": "best-tote-bags-for-work.html",
+    "date": "2026-11-13",
+    "archetype": "best_products",
+    "archetype_confidence": 0.97,
+    "risk_level": "low",
+    "requires_human_review": false,
+    "google_quality_passed": true,
+    "eeat_score": 100,
+    "seo_aeo_score": 9.71
+  },
+  {
+    "keyword": "winter hair care for women",
+    "title": "Winter Hair Care for Women: Wigs, Extensions & Natural Hair",
+    "description": "Winter hair care for women: stop natural hair, wigs and extensions drying out with a simple routine, a care checklist, static fixes and scalp tips.",
+    "file": "winter-hair-care-for-women-wigs-extensions.html",
+    "date": "2026-11-19",
+    "archetype": "how_to",
+    "archetype_confidence": 0.85,
+    "risk_level": "low",
+    "requires_human_review": false
+  },
+  {
+    "keyword": "best winter boots for women",
+    "title": "Best Winter Boots for Women: Cyber Monday 2026 Picks",
+    "description": "Cyber Monday 2026 guide to the best winter boots for women from Amazon best sellers: snow boots, UGG classics, Chelsea and ankle boots, plus sizing and warmth tips.",
+    "file": "best-winter-boots-for-women-cyber-monday.html",
+    "date": "2026-11-30",
+    "archetype": "best_products",
+    "google_quality_passed": true,
+    "eeat_score": 100,
+    "seo_aeo_score": 10.0
   }
 ]
