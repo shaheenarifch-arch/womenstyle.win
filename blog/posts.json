@@ -112,5 +112,19 @@
     "google_quality_passed": true,
     "eeat_score": 100,
     "seo_aeo_score": 10.0
+  },
+  {
+    "keyword": "best heated hair brush",
+    "title": "Finding the Best Heated Brush: Listings Reviewed",
+    "description": "An evidence-based report on the best heated hair brush options: what retailer listings state, where details are missing, and how to match tool type to goal.",
+    "file": "best-heated-hair-brush.html",
+    "date": "2026-12-07",
+    "archetype": "industry_report",
+    "archetype_confidence": 0.57,
+    "risk_level": "low",
+    "requires_human_review": false,
+    "google_quality_passed": true,
+    "eeat_score": 91,
+    "seo_aeo_score": 8.36
   }
 ]
