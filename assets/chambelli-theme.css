@@ -1,0 +1,152 @@
+/* WomenStyle — Chambelli-style storefront theme (Dec 2026).
+   Loaded on the home page only (body.cb). Every rule is scoped to .cb so it
+   wins over the older section styles without changing any links or products. */
+.cb{--red:#b0101e;--red-dark:#8a0c17;--red-soft:#fbeced;--navy:#1f2a52;--ink:#1c2340;--muted:#545b70;--bg:#f7f7f9;--card:#fff;--line:#e4e5eb;--radius:12px;--shadow:0 1px 2px rgba(28,35,64,.06),0 2px 8px rgba(28,35,64,.05);--shadow-hover:0 10px 28px rgba(28,35,64,.14);
+  background:var(--bg)!important;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:0!important}
+.cb h1,.cb h2,.cb h3,.cb .brand{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:0}
+.cb-wrap{max-width:1200px;margin:0 auto;padding:0 16px;box-sizing:border-box}
+
+/* ---------- Header: red top bar ---------- */
+.cb-head{position:sticky;top:0;z-index:50;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.cb-top{background:var(--red);color:#fff}
+.cb-top .cb-wrap{display:flex;align-items:center;gap:18px;min-height:62px}
+.cb-logo{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:800;font-size:22px;white-space:nowrap}
+.cb-logo-mark{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;background:#fff;color:var(--red);font-weight:900;font-size:18px}
+.cb-search{flex:1;display:flex;min-width:0;background:#fff;border-radius:8px;overflow:hidden;height:42px}
+.cb-search label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.cb-search input{flex:1;min-width:0;border:0;padding:0 14px;font-size:15px;color:var(--ink);outline:none;background:#fff}
+.cb-search button{border:0;background:var(--red-dark);color:#fff;width:52px;cursor:pointer;display:grid;place-items:center}
+.cb-search button:hover{background:#6f0912}
+.cb-search:focus-within{box-shadow:0 0 0 3px rgba(255,255,255,.55)}
+.cb-links{display:flex;gap:16px}
+.cb-links a{color:#fff;text-decoration:none;font-size:12px;line-height:1.2;white-space:nowrap}
+.cb-links a b{display:block;font-size:14px}
+.cb-links a:hover b{text-decoration:underline}
+
+/* ---------- Header: navy department bar ---------- */
+.cb-nav{background:var(--navy)}
+.cb-nav .cb-wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.cb-nav .cb-wrap::-webkit-scrollbar{display:none}
+.cb-nav a{color:#fff;text-decoration:none;font-size:14px;font-weight:600;padding:9px 10px;border-radius:6px;white-space:nowrap}
+.cb-nav a:hover,.cb-nav a:focus-visible{background:rgba(255,255,255,.12)}
+.cb-nav .cb-all{font-weight:800}
+
+/* ---------- Trust strip + disclosure ---------- */
+.cb-trust{background:#fff;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
+.cb-trust .cb-wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;padding-top:7px;padding-bottom:7px}
+.cb-trust span::before{content:"✓ ";color:#167a3e;font-weight:700}
+.cb-trust a{color:var(--muted)}
+.cb .affiliate-note{max-width:1200px;margin:10px auto 0;padding:0 16px;font-size:12px;color:var(--muted);text-align:center;background:none;border:0}
+
+/* ---------- Search results ---------- */
+.cb-results{max-width:1200px;margin:18px auto 0;padding:0 16px}
+.cb-results[hidden]{display:none}
+.cb-results-head{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--red);color:#fff;border-radius:10px;padding:10px 16px}
+.cb-results-head h2{margin:0;font-size:19px;color:#fff}
+.cb-results-head button{background:#fff;color:var(--red);border:0;border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer}
+.cb-results-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;margin-top:14px}
+.cb-results-grid a{display:flex;flex-direction:column;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;text-decoration:none;color:var(--ink)}
+.cb-results-grid a:hover{box-shadow:var(--shadow-hover)}
+.cb-results-grid img{width:100%;aspect-ratio:1/1;object-fit:cover;background:#f1f1f4}
+.cb-results-grid span{padding:10px 12px 4px;font-size:14px;line-height:1.35}
+.cb-results-grid b{padding:0 12px 12px;font-size:16px;color:var(--ink)}
+.cb-results-empty{padding:16px;background:#fff;border-radius:var(--radius);margin-top:14px;color:var(--muted)}
+
+/* ---------- Hero ---------- */
+.cb-hero{max-width:1200px;margin:18px auto 0;padding:0 16px}
+.cb-hero-panel{display:grid;grid-template-columns:1fr 1.05fr;gap:28px;align-items:center;background:linear-gradient(120deg,var(--red) 0%,#c41526 55%,var(--red-dark) 100%);color:#fff;border-radius:16px;padding:34px 30px;box-shadow:var(--shadow)}
+.cb-pill{display:inline-block;background:rgba(255,255,255,.18);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700}
+.cb-hero h1{font-size:clamp(30px,4.4vw,46px);line-height:1.08;margin:14px 0 12px;color:#fff;font-weight:800}
+.cb-hero p{margin:0 0 14px;font-size:16px;line-height:1.5;color:#fff;max-width:470px}
+.cb-checks{list-style:none;padding:0;margin:0 0 20px;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;font-weight:600}
+.cb-checks li::before{content:"✓ "}
+.cb-btns{display:flex;flex-wrap:wrap;gap:10px}
+.cb-btn{display:inline-block;border-radius:999px;padding:11px 20px;font-weight:700;font-size:15px;text-decoration:none;border:2px solid #fff}
+.cb-btn-light{background:#fff;color:var(--red)}
+.cb-btn-ghost{color:#fff}
+.cb-btn:hover{box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.cb-hero-note{margin-top:14px!important;font-size:12px!important;opacity:.9}
+.cb-hero-note a{color:#fff}
+.cb-mosaic{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.cb-mosaic a{display:block;background:#fff;border-radius:10px;overflow:hidden;aspect-ratio:3/4;box-shadow:0 2px 10px rgba(0,0,0,.18);transition:transform .15s}
+.cb-mosaic a:hover{transform:translateY(-3px)}
+.cb-mosaic img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* ---------- Shop by need ---------- */
+.cb-needs{max-width:1200px;margin:34px auto 0;padding:0 16px}
+.cb-needs>h2{font-size:24px;margin:0 0 4px;color:var(--ink);background:none;padding:0}
+.cb-needs>p{margin:0 0 14px;color:var(--muted)}
+.cb-tiles{display:grid;grid-template-columns:repeat(8,1fr);gap:12px}
+.cb-tile{display:flex;flex-direction:column;background:#fff;border-radius:var(--radius);overflow:hidden;text-decoration:none;color:var(--ink);box-shadow:var(--shadow);border-bottom:3px solid var(--navy);transition:box-shadow .15s,transform .15s}
+.cb-tile:hover{box-shadow:var(--shadow-hover);transform:translateY(-2px)}
+.cb-tile img{width:100%;aspect-ratio:1/1;object-fit:cover;background:#f1f1f4;display:block}
+.cb-tile b{padding:10px 10px 2px;font-size:15px}
+.cb-tile small{padding:0 10px 10px;color:var(--muted);font-size:12px}
+
+/* ---------- Chambelli picks (moved near the top) ---------- */
+.cb .chambelli-store{margin-top:26px!important}
+
+/* ---------- Every product section: red band headings ---------- */
+.cb main>section:not(.cb-hero):not(.cb-needs):not(.cb-faq){max-width:1200px;margin-left:auto;margin-right:auto;margin-top:30px;margin-bottom:0;padding-left:16px;padding-right:16px;box-sizing:border-box;background:none}
+.cb main>section>.container{max-width:none;padding:0}
+.cb main section .section-head>div:first-child,.cb .gsr-head>div:first-child,.cb .gsc-head>div:first-child{flex:1;min-width:0}
+.cb main>section:not(.cb-hero):not(.cb-needs):not(.cb-faq) h2:not(.cb-keep){display:block;background:var(--red);color:#fff!important;font-size:20px;font-weight:700;line-height:1.25;margin:0 0 8px;padding:11px 16px;border-radius:10px}
+.cb .eyebrow,.cb .gsr-eyebrow,.cb .gsc-eyebrow{display:none}
+.cb .section-head p,.cb .gsr-sub,.cb .gsx-sub,.cb .mx-sub,.cb .gsc-sub,.cb .amz-picks>p{color:var(--muted);font-size:14px;margin:0 0 12px}
+.cb .section-head,.cb .gsr-head,.cb .gsc-head{align-items:flex-start}
+.cb .round,.cb .gsr-nav button,.cb .gsc-btn{background:#fff!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:50%!important;box-shadow:var(--shadow)}
+.cb .round:hover,.cb .gsr-nav button:hover,.cb .gsc-btn:hover{box-shadow:var(--shadow-hover)}
+
+/* ---------- Every product card: white Chambelli card ---------- */
+.cb .card,.cb .gsr-card,.cb .gsx-card,.cb .mx-card,.cb .gsc-card,.cb .amz-card{background:var(--card)!important;border:0!important;border-radius:var(--radius)!important;box-shadow:var(--shadow);overflow:hidden;transition:box-shadow .15s,transform .15s;color:var(--ink)}
+.cb .card:hover,.cb .gsr-card:hover,.cb .gsx-card:hover,.cb .mx-card:hover,.cb .gsc-card:hover,.cb .amz-card:hover{box-shadow:var(--shadow-hover);transform:translateY(-2px)}
+.cb .gsr-card b,.cb .mx-card b,.cb .gsc-card b,.cb .card .price{color:var(--ink);font-weight:800}
+.cb .gsx-card em{font-style:normal;color:var(--red);font-weight:700}
+.cb .card .btn,.cb .amz-card a{background:var(--navy)!important;color:#fff!important;border:0!important;border-radius:999px!important;font-weight:700}
+.cb .card .btn:hover,.cb .amz-card a:hover{background:var(--red)!important}
+
+/* ---------- FAQ ---------- */
+.cb-faq{max-width:1200px;margin:34px auto 0;padding:0 16px}
+.cb-faq-box{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 24px;border-top:3px solid var(--red)}
+.cb-faq h2{margin:0 0 4px;font-size:22px;color:var(--ink);background:none;padding:0}
+.cb-faq>.cb-faq-box>p{margin:0 0 10px;color:var(--muted)}
+.cb-faq details{border-top:1px solid var(--line);padding:12px 0}
+.cb-faq summary{cursor:pointer;font-weight:700;font-size:15px}
+.cb-faq details p{margin:8px 0 0;color:var(--muted);line-height:1.55}
+.cb-faq a{color:var(--red)}
+
+/* ---------- Footer ---------- */
+.cb-backtop{display:block;margin-top:40px;background:#37446e;color:#fff!important;text-align:center;padding:13px;font-size:14px;text-decoration:none}
+.cb-backtop:hover{background:#435285}
+.cb .site-footer{background:var(--navy)!important;margin-top:0}
+.cb .site-footer h2{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:800}
+.cb .site-footer a{color:#fff}
+.cb .site-footer a:hover{color:#ffd0d6}
+.cb .site-footer .social{background:rgba(255,255,255,.1)}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1000px){.cb-tiles{grid-template-columns:repeat(4,1fr)}.cb-hero-panel{grid-template-columns:1fr}.cb-links a:nth-child(2){display:none}}
+@media (max-width:640px){
+  .cb-top .cb-wrap{flex-wrap:wrap;gap:8px 12px;padding-top:8px;padding-bottom:10px}
+  .cb-logo{font-size:20px}
+  .cb-links{margin-left:auto}
+  .cb-search{order:3;flex-basis:100%}
+  .cb-hero-panel{padding:24px 18px}
+  .cb-mosaic{grid-template-columns:repeat(4,1fr);gap:6px}
+  .cb-tiles{grid-template-columns:repeat(2,1fr)}
+  .cb-trust .cb-wrap{justify-content:flex-start;gap:4px 14px}
+}
+
+/* Sale prices: was-price shown struck through next to the sale price */
+.cb .cb-was{color:var(--muted);font-weight:500;font-size:.85em;margin-left:6px}
+.cb #ws-dress-sale .gsr-card b{color:var(--red)}
+.cb #ws-dress-sale .gsr-help strong{color:var(--ink)}
+.cb main section,.cb main .chambelli-store{scroll-margin-top:118px}
+/* Older sections: remove their extra padding, divider lines and inner indent so every row lines up */
+.cb main>section:not(.cb-hero):not(.cb-needs):not(.cb-faq):not(.cb-results){padding-top:0!important;padding-bottom:0!important;border:0!important}
+.cb main>section>.container{width:auto!important;margin:0!important;padding:0!important}
+.cb main>section .section-head{margin-bottom:0}
+/* Keep the red header pinned while scrolling (overflow:hidden on html/body was blocking position:sticky) */
+html:has(body.cb){overflow:visible!important;overflow-x:clip!important}
+body.cb{overflow:visible!important;overflow-x:clip!important}
+.cb .cb-results{scroll-margin-top:118px}
