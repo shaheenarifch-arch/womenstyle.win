@@ -146,3 +146,7 @@
 .cb main>section:not(.cb-hero):not(.cb-needs):not(.cb-faq):not(.cb-results){padding-top:0!important;padding-bottom:0!important;border:0!important}
 .cb main>section>.container{width:auto!important;margin:0!important;padding:0!important}
 .cb main>section .section-head{margin-bottom:0}
+/* Keep the red header pinned while scrolling (overflow:hidden on html/body was blocking position:sticky) */
+html:has(body.cb){overflow:visible!important;overflow-x:clip!important}
+body.cb{overflow:visible!important;overflow-x:clip!important}
+.cb .cb-results{scroll-margin-top:118px}
