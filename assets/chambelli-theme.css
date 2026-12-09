@@ -142,3 +142,7 @@
 .cb #ws-dress-sale .gsr-card b{color:var(--red)}
 .cb #ws-dress-sale .gsr-help strong{color:var(--ink)}
 .cb main section,.cb main .chambelli-store{scroll-margin-top:118px}
+/* Older sections: remove their extra padding, divider lines and inner indent so every row lines up */
+.cb main>section:not(.cb-hero):not(.cb-needs):not(.cb-faq):not(.cb-results){padding-top:0!important;padding-bottom:0!important;border:0!important}
+.cb main>section>.container{width:auto!important;margin:0!important;padding:0!important}
+.cb main>section .section-head{margin-bottom:0}
