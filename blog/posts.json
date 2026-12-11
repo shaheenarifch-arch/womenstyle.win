@@ -126,5 +126,19 @@
     "google_quality_passed": true,
     "eeat_score": 91,
     "seo_aeo_score": 8.36
+  },
+  {
+    "keyword": "how to choose a hair wig",
+    "title": "How to Choose a Wig: Cap, Type and Fit",
+    "description": "Learn how to choose the right hair wig by cap type, hair type, density, lace, fit and care, with a decision table and common buying mistakes to avoid.",
+    "file": "how-to-choose-a-hair-wig.html",
+    "date": "2026-12-11",
+    "archetype": "buying_guide",
+    "archetype_confidence": 0.9,
+    "risk_level": "low",
+    "requires_human_review": false,
+    "google_quality_passed": true,
+    "eeat_score": 100,
+    "seo_aeo_score": 9.12
   }
 ]
