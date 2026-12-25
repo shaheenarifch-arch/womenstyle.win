@@ -1,0 +1,1 @@
+(function(){document.querySelectorAll('.gsr').forEach(function(s){var r=s.querySelector('.gsr-rail');if(!r)return;s.querySelectorAll('.gsr-nav button').forEach(function(b){b.addEventListener('click',function(){r.scrollBy({left:(b.dataset.dir==='next'?1:-1)*r.clientWidth*0.9,behavior:'smooth'})})})})})();
