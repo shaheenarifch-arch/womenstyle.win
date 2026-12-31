@@ -1,0 +1,132 @@
+/* WomenStyle inner pages, "Head to heel" (Dec 2026). Needs heel.css. Added to pages by scripts/heel_look.py.
+   .her is the photo; it moves down the woman as the page is read (heel-pages.js). */
+.in{--muted:#5d5563;--line:#ddd7e0}
+.in .book{--stage:min(36vw,66vh);display:grid;grid-template-columns:var(--stage) minmax(0,1fr)}
+.in .her{position:sticky;top:0;height:100vh;overflow:hidden;background:var(--wash)}
+.in .her img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;transform-origin:0 0}
+.in .her.on img{height:auto;object-fit:fill;will-change:transform}
+.in .page{padding:0 clamp(18px,4.4vw,84px) 70px;min-width:0}
+.in.plain .page,.in.gulf .page{max-width:1240px;margin:0 auto}
+.in .top{gap:6px 26px;flex-wrap:wrap;padding:10px 0}
+.in .top nav{gap:4px 18px}
+.in .top .shop{margin-left:auto}
+.in .top .shop+nav{padding-left:18px;border-left:1px solid var(--line)}
+
+.in main{max-width:800px;padding-top:4vh}
+.in.gulf main{max-width:none;padding-top:0}
+.in main h1{font-size:clamp(4.4rem,min(7.4vw,15vh),8.2rem);line-height:.9;margin:0 0 20px;overflow-wrap:break-word}
+.in main h2{font:750 29px/1.2 "Albert Sans",sans-serif;text-transform:none;letter-spacing:-.012em;margin:54px 0 12px;scroll-margin-top:20px}
+.in main h3{font-size:21px;line-height:1.3;font-weight:700;margin:32px 0 8px;scroll-margin-top:20px}
+.in main p,.in main li{font-size:18px;line-height:1.62}
+.in main p{margin:0 0 16px}
+.in main ul,.in main ol{padding-left:22px;margin:0 0 18px}
+.in main li{margin:0 0 8px}
+.in main a{text-underline-offset:3px;text-decoration-thickness:1px}
+.in main a:hover{color:var(--deep)}
+.in main .lede,.in main p.lead{font-size:21px;line-height:1.5;max-width:none;margin:0 0 20px}
+.in main img{max-width:100%;height:auto}
+.in main figure{margin:26px 0}
+.in main figure img{width:100%!important;border-radius:0!important}
+.in main figure div{border-radius:0!important;background:var(--wash)!important}
+.in main figcaption{font-size:15px;color:var(--muted);margin-top:8px}
+.in main hr{border:0;border-top:1px solid var(--line);margin:40px 0}
+.in main blockquote{margin:24px 0;padding-left:20px;border-left:3px solid var(--deep)}
+
+.in .breadcrumb{font-size:15px;margin-bottom:22px;color:var(--muted)}
+.in .breadcrumb a{display:inline-block;padding:6px 0}
+.in main .byline,.in main .gv-meta,.in main .meta,.in main .pick-note,.in main .affiliate-note{font-size:15px;line-height:1.55;color:var(--muted)}
+.in .gv-meta{display:flex;flex-wrap:wrap;gap:4px 16px}
+.in .gv-tag{color:var(--deep);font-weight:700}
+.in .toc{background:var(--wash);padding:22px 26px;margin:28px 0 36px}
+.in .toc strong{font-size:18px}
+.in .toc ol,.in .toc ul{columns:2;column-gap:36px;margin:10px 0 0;padding-left:20px}
+.in .toc li{font-size:16px;line-height:1.4;break-inside:avoid;margin:0;padding:5px 0}
+.in .toc a{text-decoration:none}
+.in .toc a:hover{text-decoration:underline}
+.in .disclosure,.in .notice{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0;margin:28px 0}
+.in main .disclosure p,.in main .notice{font-size:15.5px;line-height:1.55;color:var(--muted)}
+.in main .disclosure p{margin:0}
+.in .scroll{overflow-x:auto;margin:20px 0 26px}
+.in table{border-collapse:collapse;width:100%;min-width:560px;font-size:16px;line-height:1.45}
+.in caption{text-align:left;font-size:15px;color:var(--muted);padding-bottom:10px}
+.in th{text-align:left;font-weight:700;border-bottom:2px solid var(--ink);padding:10px 14px 10px 0;vertical-align:bottom}
+.in td{border-bottom:1px solid var(--line);padding:12px 14px 12px 0;vertical-align:top}
+.in main details p{margin:0 0 18px}
+.in main summary{font-size:19px}
+
+.in main .picks{list-style:none;padding:0;margin:20px 0 28px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,44%),1fr));gap:28px 14px}
+.in main .pick{margin:0;font-size:16px;line-height:1.38}
+.in .pick a{display:flex;flex-direction:column;text-decoration:none;height:100%}
+.in .pick img{width:100%;aspect-ratio:4/5;object-fit:contain;background:#fff;margin-bottom:10px}
+.in .pick-name{font-weight:600}
+.in .pick a:hover .pick-name{text-decoration:underline}
+.in .pick .pick-desc,.in .pick .pick-why{padding:4px 0 0!important;font-size:15px!important;color:var(--muted)!important}
+.in .pick-price{font-weight:700;margin-top:4px}
+.in .pick-cta{color:var(--deep);font-weight:700;margin-top:4px}
+.in .side-rail{border-top:1px solid var(--line);margin-top:44px;padding-top:24px}
+.in main .rail-title{font-weight:700;font-size:21px}
+.in .cm-picks,.in .xg-top{border:0!important;border-radius:0!important;background:var(--wash)!important;padding:26px 28px!important;margin:28px 0!important}
+.in main .cm-picks h3,.in main .xg-top h2{margin-top:0}
+.in main .xg-lab{font-weight:700;color:var(--deep);margin-bottom:4px}
+.in .btn,.in main .xg-btn,.in .guide-cta{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;background:var(--deep);color:#fff;font-weight:650;text-decoration:none;margin:4px 0 14px}
+.in main .btn:hover,.in main .xg-btn:hover{background:var(--ink);color:#fff}
+.in .guide{border-top:1px solid var(--line);margin-top:44px}
+.in .guide h2{margin-top:30px}
+.in main .back a{font-weight:650;display:inline-block;padding:10px 0}
+
+.in .hero-photo{position:relative;min-height:min(74vh,640px);display:flex;align-items:flex-end;overflow:hidden;color:#fff;margin-bottom:20px}
+.in .hero-photo .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.in .hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,10,24,.78),rgba(20,10,24,.12) 70%)}
+.in .hero-photo .container{position:relative;z-index:1;padding:40px clamp(20px,4vw,56px)}
+.in .hero-photo p{max-width:52ch;font-size:20px}
+.in .hero-photo .btn{background:#fff;color:var(--ink);margin-right:10px}
+.in .hero-photo .btn:hover{background:var(--wash);color:var(--ink)}
+.in.gulf .affiliate-note{margin:6px 0 14px}
+.in.gulf main h2{font:400 clamp(4rem,7vw,6.4rem)/.9 "Six Caps",sans-serif;text-transform:uppercase;letter-spacing:.004em;margin:60px 0 10px}
+.in .uae-lead{max-width:62ch}
+.in .uae-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 14px;margin-top:22px}
+.in .uae-four .uae-grid{grid-template-columns:repeat(4,1fr)}
+.in .uae-tile{text-decoration:none;display:block}
+.in .uae-tile img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.in .uae-tile span{display:flex;flex-direction:column;gap:2px;padding-top:10px}
+.in .uae-tile b{font-size:18px}
+.in .uae-tile small{font-size:15.5px;color:var(--muted);line-height:1.4}
+.in .uae-tile i{font-style:normal;font-weight:700;color:var(--deep);padding-top:4px}
+.in .uae-tile:hover b{text-decoration:underline}
+.in .uae-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 56px}
+.in.gulf main .uae-two h2{font:750 29px/1.2 "Albert Sans",sans-serif;text-transform:none;margin-top:40px}
+.in.gulf details{max-width:820px}
+
+.in .chamb,.in .chambelli-store{padding-top:30px;padding-bottom:30px}
+.in .letter{background:var(--wash);padding:64px 0}
+.in .letter .wide{display:grid;grid-template-columns:1fr 1fr;gap:20px 60px;align-items:center}
+.in .letter h2{font-size:clamp(4.4rem,8vw,7rem)}
+.in .letter label{font-weight:650}
+.in .letter .line-in{display:flex;border-bottom:2px solid var(--ink);margin:4px 0 12px}
+.in .letter input[type=email]{flex:1;min-width:0;border:0;background:none;font:inherit;min-height:52px;color:inherit;outline:0}
+.in .letter .line-in:focus-within{border-color:var(--deep)}
+.in .letter button{border:0;background:none;color:var(--deep);font:700 17px "Albert Sans",sans-serif;cursor:pointer;min-height:52px;padding:0 0 0 14px}
+.in .letter .agree{font-weight:400;font-size:15px;color:var(--muted)}
+.in .letter .agree input{width:20px;height:20px;vertical-align:-5px;margin-right:6px;accent-color:var(--deep)}
+.in .letter form p{margin:12px 0 0;font-weight:650}
+
+@media (max-width:1180px) and (min-width:821px){.in .book{--stage:30vw}.in .top .shop{order:3;flex-basis:100%;margin:0;flex-wrap:wrap}.in .top .shop+nav{margin-left:auto;border:0}}
+@media (max-width:820px){
+.in .book{display:block}
+.in .her{position:relative;height:min(112vw,64vh)}
+.in .page{padding:0 16px 46px}
+.in .top{padding:8px 0 0}
+.in .top .shop{order:3;flex-basis:100%;margin:0 -16px;padding:0 16px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.in .top .shop::-webkit-scrollbar{display:none}
+.in .top .shop+nav{margin-left:auto;border:0;padding:0}
+.in main{padding-top:26px}
+.in main h1{font-size:clamp(4rem,19vw,6rem)}
+.in main h2{font-size:25px;margin-top:42px}
+.in main p,.in main li{font-size:17px}
+.in .toc{padding:18px 18px}
+.in .toc ol,.in .toc ul{columns:1}
+.in .uae-grid,.in .uae-four .uae-grid{grid-template-columns:1fr 1fr;gap:22px 10px}
+.in .uae-two,.in .letter .wide{grid-template-columns:minmax(0,1fr)}
+.in .hero-photo{margin:0 -16px 14px;min-height:62vh}
+.in .letter{padding:46px 0}
+}
