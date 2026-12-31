@@ -1,10 +1,10 @@
 /* WomenStyle home, "Head to heel" (Dec 2026).
    WOM: one full-length photo per occasion. pts = [across, down, zoom] on that photo for each of the seven stops,
-   in page order: hair, face, jewelry, dress, bag, body, shoes. To change a woman, change id, alt and pts.
+   ar = photo width / height. In page order: hair, face, jewelry, dress, bag, body, shoes. To change a woman, change id, alt and pts.
    Help: https://docs.imgix.com/en-US/apis/rendering/focal-point-crop */
 (function(){
 'use strict';
-var WOM={"dinner":{"id":"1779406273900-a1b06ffafb10","alt":"Blonde woman with sleek hair in a long black dress, gold chain belt and black heeled boots","pts":[[0.54,0.215,5],[0.54,0.245,6.5],[0.553,0.47,3.8],[0.54,0.42,1.75],[0.45,0.46,3],[0.52,0.66,2.1],[0.475,0.85,2.9]],"cx":0.52},"work":{"id":"1584273143981-41c073dfe8f8","alt":"Woman with a fringe in a navy trouser suit carrying a grey handbag","pts":[[0.473,0.18,4.6],[0.473,0.215,6],[0.473,0.26,5],[0.473,0.4,2.1],[0.31,0.67,3.6],[0.484,0.68,2.1],[0.5,0.93,3.6]],"cx":0.46},"wedding":{"id":"1625107663859-9f37608ee25c","alt":"Woman in a long lilac off-shoulder dress holding blue flowers","pts":[[0.647,0.215,5],[0.647,0.25,6.5],[0.68,0.31,5],[0.63,0.55,1.9],[0.6,0.4,3],[0.62,0.72,2.2],[0.64,0.9,4]],"cx":0.63},"weekend":{"id":"1764581877555-fad8c4b098f3","alt":"Woman in a black top, white jeans, white cardigan and white sneakers","pts":[[0.5,0.31,5],[0.492,0.345,6.5],[0.485,0.37,5.2],[0.492,0.5,2.4],[0.44,0.55,3.6],[0.485,0.7,2.4],[0.485,0.9,4.2]],"cx":0.49},"gym":{"id":"1628258588617-961d31883212","alt":"Smiling woman in a plum sports bra and leggings by the sea","pts":[[0.49,0.27,4.4],[0.516,0.262,6],[0.52,0.33,5],[0.52,0.44,2.4],[0.72,0.57,4],[0.56,0.6,2.2],[0.6,0.88,4]],"cx":0.57}},AR=2/3,FIRST=6;
+var WOM={"dinner":{"id":"1779400202112-f1661a4c8637","alt":"Young blonde woman with a sleek bob in a black blazer dress, fine necklace and polished black shoes","pts":[[0.56,0.25,5],[0.56,0.265,6.5],[0.565,0.335,5.4],[0.55,0.45,2.1],[0.46,0.59,3.8],[0.56,0.71,2.5],[0.59,0.9,3.8]],"cx":0.555,"ar":0.7326},"work":{"id":"1584273143981-41c073dfe8f8","alt":"Woman with a fringe in a navy trouser suit carrying a grey handbag","pts":[[0.473,0.18,4.6],[0.473,0.215,6],[0.473,0.26,5],[0.473,0.4,2.1],[0.31,0.67,3.6],[0.484,0.68,2.1],[0.5,0.93,3.6]],"cx":0.46,"ar":0.6667},"wedding":{"id":"1625107663859-9f37608ee25c","alt":"Woman in a long lilac off-shoulder dress holding blue flowers","pts":[[0.647,0.215,5],[0.647,0.25,6.5],[0.68,0.31,5],[0.63,0.55,1.9],[0.6,0.4,3],[0.62,0.72,2.2],[0.64,0.9,4]],"cx":0.63,"ar":0.6667},"weekend":{"id":"1764581877555-fad8c4b098f3","alt":"Woman in a black top, white jeans, white cardigan and white sneakers","pts":[[0.5,0.31,5],[0.492,0.345,6.5],[0.485,0.37,5.2],[0.492,0.5,2.4],[0.44,0.55,3.6],[0.485,0.7,2.4],[0.485,0.9,4.2]],"cx":0.49,"ar":0.6667},"gym":{"id":"1628258588617-961d31883212","alt":"Smiling woman in a plum sports bra and leggings by the sea","pts":[[0.49,0.27,4.4],[0.516,0.262,6],[0.52,0.33,5],[0.52,0.44,2.4],[0.72,0.57,4],[0.56,0.6,2.2],[0.6,0.88,4]],"cx":0.57,"ar":0.6667}},FIRST=6;
 var $=function(i){return document.getElementById(i)},all=function(q,r){return [].slice.call((r||document).querySelectorAll(q))};
 var stage=$('stage'),base=$('base'),sharp=$('sharp'),mini=$('mini'),frame=$('frame'),going=$('going'),talk=document.querySelector('.talk');
 var stops=all('.stop'),links=all('.body-map li a'),who='dinner',at=-1,cam=null,from=null,to=null,t0=0,raf=0,timer=0;
@@ -16,13 +16,13 @@ function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
 function box(){var r=stage.getBoundingClientRect(),top=clamp(-r.top,0,r.height-60);return{w:r.width,h:r.height-top,top:top}}
 /* The part of the photo to show for a stop: fractions of the photo, same rule as the photo service uses */
 function region(i,b){
-  var p=i<0?[WOM[who].cx,.56,1]:WOM[who].pts[i],a=b.w/b.h,w=1,h=1;
+  var p=i<0?[WOM[who].cx,.56,1]:WOM[who].pts[i],a=b.w/b.h,w=1,h=1,AR=WOM[who].ar;
   if(a>AR)h=AR/a;else w=a/AR;
   w/=p[2];h/=p[2];
   return{x:clamp(p[0]-w/2,0,1-w),y:clamp(p[1]-h/2,0,1-h),w:w}
 }
 function draw(){
-  var b=box(),r=cam,W=b.w/r.w;
+  var b=box(),r=cam,W=b.w/r.w,AR=WOM[who].ar;
   base.style.width=b.w+'px';base.style.height=b.w/AR+'px';
   base.style.transform='translate('+(-r.x*W)+'px,'+(b.top-r.y*W/AR)+'px) scale('+1/r.w+')';
   if(mini.offsetParent){
@@ -93,7 +93,7 @@ function pick(w,save){
   var im=new Image(),src=url(WOM[w].id,'w=1000&q=78');
   im.onload=function(){if(who!==w)return;base.src=src;base.alt=WOM[w].alt;cam=region(at,box());draw();settle()};
   im.src=src;
-  mini.src=url(WOM[w].id,'w=260&q=70');mini.style.objectPosition=clamp((WOM[w].cx*140-32)/76,0,1)*100+'% 50%';
+  mini.src=url(WOM[w].id,'w=260&q=70');mini.style.objectPosition=clamp((WOM[w].cx*210*WOM[w].ar-32)/(210*WOM[w].ar-64),0,1)*100+'% 50%';
   stops.forEach(sortStop);
   if(save)try{localStorage.setItem('ws-going',w)}catch(e){}
 }
