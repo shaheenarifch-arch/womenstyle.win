@@ -23,10 +23,14 @@
 .hh .sharp{opacity:0;transition:opacity .3s}
 .hh .sharp.on{opacity:1}
 .hh .prop{position:absolute}
-.hh .prop[hidden],.hh .gem[hidden]{display:none}
+.hh .prop[hidden]{display:none}
 .hh .gem{position:absolute;left:0;top:0;background:url(/assets/images/diamond-stud.webp) center/100% 100% no-repeat;pointer-events:none}
+.hh .gem.pendant{background-image:url(/assets/images/diamond-pendant.webp)}
+.hh .gem.bracelet{background-image:url(/assets/images/diamond-bracelet.webp)}
 .hh .gem::after{content:"";position:absolute;inset:-30%;background:radial-gradient(closest-side,#fff,rgba(255,255,255,0)) center/100% 5% no-repeat,radial-gradient(closest-side,#fff,rgba(255,255,255,0)) center/5% 100% no-repeat,radial-gradient(closest-side,rgba(255,255,255,.75),rgba(255,255,255,0)) center/34% 34% no-repeat;opacity:.35;transform:translate(-3%,-4%) scale(.55)}
-@media (prefers-reduced-motion:no-preference){.hh .gem::after{animation:shine 3.6s ease-in-out infinite}}
+.hh .gem.pendant::after{inset:0;animation-delay:.9s}
+.hh .gem.bracelet::after{inset:auto;left:44%;top:28%;width:17%;aspect-ratio:1;animation-delay:1.7s}
+@media (prefers-reduced-motion:no-preference){.hh .gem::after{animation-name:shine;animation-duration:3.6s;animation-timing-function:ease-in-out;animation-iteration-count:infinite}}
 @keyframes shine{0%,62%,100%{opacity:.25;transform:translate(-3%,-4%) scale(.45)}78%{opacity:1;transform:translate(-3%,-4%) scale(1) rotate(12deg)}}
 .hh .who .ph{display:block;position:relative;padding:0;border:0}
 .hh .who .ph .prop{left:22.06%;top:58.36%;width:27.61%;aspect-ratio:auto;height:auto}

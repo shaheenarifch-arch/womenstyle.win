@@ -2,13 +2,13 @@
    WOM: one full-length photo per occasion. pts = [across, down, zoom] on that photo for each of the seven stops,
    ar = photo width / height.
    prop = [left, top, width] on the photo for assets/images/bag-in-hand.webp, a cut-out bag that sits in her hand.
-   gem = [across, down, width] on the photo for the diamond stud (centre point; the stone is about a third of the width). In page order: hair, face, jewelry, dress, bag, body, shoes. To change a woman, change id, alt and pts.
+   wear = jewelry drawn on the photo: [name, left, top, width, height / width]; pictures are assets/images/diamond-<name>.webp. In page order: hair, face, jewelry, dress, bag, body, shoes. To change a woman, change id, alt and pts.
    Help: https://docs.imgix.com/en-US/apis/rendering/focal-point-crop */
 (function(){
 'use strict';
-var WOM={"dinner":{"id":"1779400202112-f1661a4c8637","alt":"Young blonde woman with a sleek bob in a black blazer dress, polished black shoes, a small diamond nose stud and a brown leather handbag","gem":[0.56388,0.28062,0.0058],"prop":[0.37949,0.60716,0.17347],"pts":[[0.56,0.25,5],[0.56,0.265,6.5],[0.565,0.335,5.4],[0.55,0.45,2.1],[0.455,0.645,3.1],[0.56,0.71,2.5],[0.59,0.9,3.8]],"cx":0.555,"ar":0.7326},"work":{"id":"1584273143981-41c073dfe8f8","alt":"Woman with a fringe in a navy trouser suit carrying a grey handbag","pts":[[0.473,0.18,4.6],[0.473,0.215,6],[0.473,0.26,5],[0.473,0.4,2.1],[0.31,0.67,3.6],[0.484,0.68,2.1],[0.5,0.93,3.6]],"cx":0.46,"ar":0.6667},"wedding":{"id":"1625107663859-9f37608ee25c","alt":"Woman in a long lilac off-shoulder dress holding blue flowers","pts":[[0.647,0.215,5],[0.647,0.25,6.5],[0.68,0.31,5],[0.63,0.55,1.9],[0.6,0.4,3],[0.62,0.72,2.2],[0.64,0.9,4]],"cx":0.63,"ar":0.6667},"weekend":{"id":"1764581877555-fad8c4b098f3","alt":"Woman in a black top, white jeans, white cardigan and white sneakers","pts":[[0.5,0.31,5],[0.492,0.345,6.5],[0.485,0.37,5.2],[0.492,0.5,2.4],[0.44,0.55,3.6],[0.485,0.7,2.4],[0.485,0.9,4.2]],"cx":0.49,"ar":0.6667},"gym":{"id":"1628258588617-961d31883212","alt":"Smiling woman in a plum sports bra and leggings by the sea","pts":[[0.49,0.27,4.4],[0.516,0.262,6],[0.52,0.33,5],[0.52,0.44,2.4],[0.72,0.57,4],[0.56,0.6,2.2],[0.6,0.88,4]],"cx":0.57,"ar":0.6667}},FIRST=6;
+var WOM={"dinner":{"id":"1779400202112-f1661a4c8637","alt":"Young blonde woman with a sleek bob in a black blazer dress, polished black shoes, a diamond nose stud, pendant and bracelet, and a brown leather handbag","wear":[["stud",0.56098,0.2785,0.0058,1],["pendant",0.55306,0.33278,0.01551,1],["bracelet",0.42707,0.56927,0.05442,0.375]],"prop":[0.37949,0.60716,0.17347],"pts":[[0.56,0.25,5],[0.56,0.265,6.5],[0.565,0.335,5.4],[0.55,0.45,2.1],[0.455,0.645,3.1],[0.56,0.71,2.5],[0.59,0.9,3.8]],"cx":0.555,"ar":0.7326},"work":{"id":"1584273143981-41c073dfe8f8","alt":"Woman with a fringe in a navy trouser suit carrying a grey handbag","pts":[[0.473,0.18,4.6],[0.473,0.215,6],[0.473,0.26,5],[0.473,0.4,2.1],[0.31,0.67,3.6],[0.484,0.68,2.1],[0.5,0.93,3.6]],"cx":0.46,"ar":0.6667},"wedding":{"id":"1625107663859-9f37608ee25c","alt":"Woman in a long lilac off-shoulder dress holding blue flowers","pts":[[0.647,0.215,5],[0.647,0.25,6.5],[0.68,0.31,5],[0.63,0.55,1.9],[0.6,0.4,3],[0.62,0.72,2.2],[0.64,0.9,4]],"cx":0.63,"ar":0.6667},"weekend":{"id":"1764581877555-fad8c4b098f3","alt":"Woman in a black top, white jeans, white cardigan and white sneakers","pts":[[0.5,0.31,5],[0.492,0.345,6.5],[0.485,0.37,5.2],[0.492,0.5,2.4],[0.44,0.55,3.6],[0.485,0.7,2.4],[0.485,0.9,4.2]],"cx":0.49,"ar":0.6667},"gym":{"id":"1628258588617-961d31883212","alt":"Smiling woman in a plum sports bra and leggings by the sea","pts":[[0.49,0.27,4.4],[0.516,0.262,6],[0.52,0.33,5],[0.52,0.44,2.4],[0.72,0.57,4],[0.56,0.6,2.2],[0.6,0.88,4]],"cx":0.57,"ar":0.6667}},FIRST=6;
 var $=function(i){return document.getElementById(i)},all=function(q,r){return [].slice.call((r||document).querySelectorAll(q))};
-var stage=$('stage'),base=$('base'),sharp=$('sharp'),mini=$('mini'),frame=$('frame'),prop=$('prop'),mprop=$('mini-prop'),gem=$('gem'),going=$('going'),talk=document.querySelector('.talk');
+var stage=$('stage'),base=$('base'),sharp=$('sharp'),mini=$('mini'),frame=$('frame'),prop=$('prop'),mprop=$('mini-prop'),wear=$('wear'),going=$('going'),talk=document.querySelector('.talk');
 var stops=all('.stop'),links=all('.body-map li a'),who='dinner',at=-1,cam=null,from=null,to=null,t0=0,raf=0,timer=0;
 var still=matchMedia('(prefers-reduced-motion:reduce)');
 function url(id,q){return 'https://images.unsplash.com/photo-'+id+'?auto=format&'+q}
@@ -29,8 +29,9 @@ function draw(){
   base.style.transform='translate('+(-r.x*W)+'px,'+(b.top-r.y*W/AR)+'px) scale('+1/r.w+')';
   var p=WOM[who].prop;prop.hidden=mprop.hidden=!p;
   if(p)prop.style.cssText='width:'+p[2]*W+'px;height:auto;transform:translate('+(p[0]-r.x)*W+'px,'+(b.top+(p[1]-r.y)*W/AR)+'px)';
-  var j=WOM[who].gem;gem.hidden=!j;
-  if(j){var s=j[2]*W;gem.style.cssText='width:'+s+'px;height:'+s+'px;transform:translate('+((j[0]-r.x)*W-s/2)+'px,'+(b.top+(j[1]-r.y)*W/AR-s/2)+'px)'}
+  var j=WOM[who].wear||[];
+  if(wear.dataset.w!==who){wear.dataset.w=who;wear.innerHTML=j.map(function(x){return '<i class="gem '+x[0]+'"></i>'}).join('')}
+  j.forEach(function(x,n){var s=x[3]*W;wear.children[n].style.cssText='width:'+s+'px;height:'+s*x[4]+'px;transform:translate('+(x[1]-r.x)*W+'px,'+(b.top+(x[2]-r.y)*W/AR)+'px)'});
   if(mini.offsetParent){
     var H=210,full=H*AR,off=clamp(WOM[who].cx*full-32,0,full-64),h=r.w*full*b.h/b.w,x=r.x*full-off,w=r.w*full;
     if(p)mprop.style.cssText='left:'+(p[0]*full-off)+'px;top:'+p[1]*H+'px;width:'+p[2]*full+'px;height:auto';
