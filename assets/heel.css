@@ -5,7 +5,7 @@
 @font-face{font-family:"Albert Sans";src:url(/assets/fonts/albert-sans.woff2) format("woff2");font-weight:100 900;font-display:swap}
 .hh{--ink:#1b1220;--deep:#7a1f2b;--wash:#e9e5e3;--soft:#5d5563;margin:0;background:#fff;color:var(--ink);font:400 17px/1.5 "Albert Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .hh[data-w=work]{--deep:#2b3150;--wash:#e8ebef}
-.hh[data-w=wedding]{--deep:#54489a;--wash:#eeebf8}
+.hh[data-w=wedding]{--deep:#6b4636;--wash:#f3ebe6}
 .hh[data-w=weekend]{--deep:#2f5140;--wash:#eaf0ea}
 .hh[data-w=gym]{--deep:#6a2350;--wash:#e3f1fb}
 .hh *{box-sizing:border-box}
