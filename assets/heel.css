@@ -22,6 +22,10 @@
 .hh .stage img{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
 .hh .sharp{opacity:0;transition:opacity .3s}
 .hh .sharp.on{opacity:1}
+.hh .prop{position:absolute}
+.hh .prop[hidden]{display:none}
+.hh .who .ph{display:block;position:relative;padding:0;border:0}
+.hh .who .ph .prop{left:22.06%;top:58.36%;width:27.61%;aspect-ratio:auto;height:auto}
 
 .hh .body-map{position:sticky;top:0;height:100vh;padding:20px 0 20px 20px;display:flex;flex-direction:column;gap:16px;align-self:start}
 .hh .mini{position:relative;width:64px;height:210px;overflow:hidden;background:var(--wash)}
@@ -54,8 +58,8 @@
 .hh .who button{border:0;background:none;padding:0;font:600 16px "Albert Sans",sans-serif;color:var(--ink);cursor:pointer;text-align:left}
 .hh .who img{width:100%;height:auto;aspect-ratio:1/2.05;object-fit:cover}
 .hh .who span{display:block;padding:8px 0 6px;border-bottom:4px solid transparent}
-.hh .who button:hover span{border-color:#cfc8d3}
-.hh .who [aria-pressed=true] span{border-color:var(--deep);color:var(--deep)}
+.hh .who button:hover span:not(.ph){border-color:#cfc8d3}
+.hh .who [aria-pressed=true] span:not(.ph){border-color:var(--deep);color:var(--deep)}
 .hh .gulf,.hh .note{font-size:15px;color:var(--soft);margin:20px 0 0}
 .hh .gulf a{font-weight:650;color:var(--ink);margin-left:10px;display:inline-block;padding:8px 0}
 .hh .note{margin-top:4px;max-width:70ch}
