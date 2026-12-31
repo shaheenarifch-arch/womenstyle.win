@@ -5,8 +5,8 @@
 @font-face{font-family:"Albert Sans";src:url(/assets/fonts/albert-sans.woff2) format("woff2");font-weight:100 900;font-display:swap}
 .hh{--ink:#1b1220;--deep:#7a1f2b;--wash:#e9e5e3;--soft:#5d5563;margin:0;background:#fff;color:var(--ink);font:400 17px/1.5 "Albert Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .hh[data-w=work]{--deep:#2b3150;--wash:#e8ebef}
-.hh[data-w=wedding]{--deep:#54489a;--wash:#eeebf8}
-.hh[data-w=weekend]{--deep:#2f5140;--wash:#eaf0ea}
+.hh[data-w=wedding]{--deep:#6b4636;--wash:#f3ebe6}
+.hh[data-w=weekend]{--deep:#2c2b31;--wash:#f1f1f2}
 .hh[data-w=gym]{--deep:#6a2350;--wash:#e3f1fb}
 .hh *{box-sizing:border-box}
 .hh img{display:block;max-width:none}
@@ -22,10 +22,22 @@
 .hh .stage img{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
 .hh .sharp{opacity:0;transition:opacity .3s}
 .hh .sharp.on{opacity:1}
+.hh .prop{position:absolute}
+.hh .prop[hidden]{display:none}
+.hh .gem{position:absolute;left:0;top:0;background:url(/assets/images/diamond-stud.webp) center/100% 100% no-repeat;pointer-events:none}
+.hh .gem.pendant{background-image:url(/assets/images/diamond-pendant.webp)}
+.hh .gem.bracelet{background-image:url(/assets/images/diamond-bracelet.webp)}
+.hh .gem::after{content:"";position:absolute;inset:-30%;background:radial-gradient(closest-side,#fff,rgba(255,255,255,0)) center/100% 5% no-repeat,radial-gradient(closest-side,#fff,rgba(255,255,255,0)) center/5% 100% no-repeat,radial-gradient(closest-side,rgba(255,255,255,.75),rgba(255,255,255,0)) center/34% 34% no-repeat;opacity:.35;transform:translate(-3%,-4%) scale(.55)}
+.hh .gem.pendant::after{inset:0;animation-delay:.9s}
+.hh .gem.bracelet::after{inset:auto;left:44%;top:28%;width:17%;aspect-ratio:1;animation-delay:1.7s}
+@media (prefers-reduced-motion:no-preference){.hh .gem::after{animation-name:shine;animation-duration:3.6s;animation-timing-function:ease-in-out;animation-iteration-count:infinite}}
+@keyframes shine{0%,62%,100%{opacity:.25;transform:translate(-3%,-4%) scale(.45)}78%{opacity:1;transform:translate(-3%,-4%) scale(1) rotate(12deg)}}
+.hh .who .ph{display:block;position:relative;padding:0;border:0}
+.hh .who .ph .prop{left:22.06%;top:58.36%;width:27.61%;aspect-ratio:auto;height:auto}
 
 .hh .body-map{position:sticky;top:0;height:100vh;padding:20px 0 20px 20px;display:flex;flex-direction:column;gap:16px;align-self:start}
 .hh .mini{position:relative;width:64px;height:210px;overflow:hidden;background:var(--wash)}
-.hh .mini img{width:64px;height:210px;object-fit:cover}
+.hh .mini img:not(.prop){width:64px;height:210px;object-fit:cover}
 .hh .mini i{position:absolute;border:2px solid var(--deep);background:rgba(255,255,255,.12);box-shadow:0 0 0 300px rgba(255,255,255,.45)}
 .hh .going{display:grid;font-size:14px;color:var(--soft)}
 .hh .going select{font:600 15px "Albert Sans",sans-serif;color:var(--deep);border:0;border-bottom:2px solid var(--deep);background:none;padding:6px 0;min-height:40px;width:94px;cursor:pointer}
@@ -54,8 +66,8 @@
 .hh .who button{border:0;background:none;padding:0;font:600 16px "Albert Sans",sans-serif;color:var(--ink);cursor:pointer;text-align:left}
 .hh .who img{width:100%;height:auto;aspect-ratio:1/2.05;object-fit:cover}
 .hh .who span{display:block;padding:8px 0 6px;border-bottom:4px solid transparent}
-.hh .who button:hover span{border-color:#cfc8d3}
-.hh .who [aria-pressed=true] span{border-color:var(--deep);color:var(--deep)}
+.hh .who button:hover span:not(.ph){border-color:#cfc8d3}
+.hh .who [aria-pressed=true] span:not(.ph){border-color:var(--deep);color:var(--deep)}
 .hh .gulf,.hh .note{font-size:15px;color:var(--soft);margin:20px 0 0}
 .hh .gulf a{font-weight:650;color:var(--ink);margin-left:10px;display:inline-block;padding:8px 0}
 .hh .note{margin-top:4px;max-width:70ch}
