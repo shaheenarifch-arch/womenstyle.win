@@ -70,7 +70,7 @@ function sortStop(s){
   its.sort(function(a,b){var f=function(x){return x.dataset.o.split(' ').indexOf(who)>-1?0:1};return f(a)-f(b)||a.dataset.i-b.dataset.i});
   /* when all kinds are shown, take turns so the first row is not one kind only */
   if(!kind){
-    var lead=its.filter(function(a){return a.dataset.o.split(' ').indexOf(who)>-1}),rest=its.filter(function(a){return lead.indexOf(a)<0}),turn=function(L){var by={},ks=[],out=[];L.forEach(function(a){var t=a.dataset.t;if(!by[t]){by[t]=[];ks.push(t)}by[t].push(a)});while(out.length<L.length)ks.forEach(function(t){if(by[t].length)out.push(by[t].shift())});return out};
+    var lead=its.filter(function(a){return a.dataset.o.split(' ').indexOf(who)>-1}),rest=its.filter(function(a){return lead.indexOf(a)<0}),turn=function(L){var by={},ks=[],out=[];all('.kinds button',s).forEach(function(b){if(b.dataset.t){ks.push(b.dataset.t);by[b.dataset.t]=[]}});L.forEach(function(a){var t=a.dataset.t;if(!by[t]){by[t]=[];ks.push(t)}by[t].push(a)});while(out.length<L.length)ks.forEach(function(t){if(by[t].length)out.push(by[t].shift())});return out};
     its=turn(lead).concat(turn(rest));
   }
   var f=document.createDocumentFragment();
