@@ -16,6 +16,7 @@ V = "1"
 MARK = "heel-pages.css"
 W = {  # name: (photo, what it shows, first view, last view, colour set from heel.css)
     "bob": ("1779400202112-f1661a4c8637", "Young blonde woman with a sleek bob in a black blazer dress", (.56, .27, 4.4), (.56, .4, 2.2), "dinner"),
+    "whole": ("1779400202112-f1661a4c8637", "Young blonde woman in a black blazer dress, dark socks and polished shoes", (.56, .56, 1.12), (.56, .58, 1.12), "dinner"),
     "blazer": ("1779400202112-f1661a4c8637", "Young blonde woman in a black blazer dress, dark socks and polished shoes", (.56, .29, 3.2), (.58, .88, 2.6), "dinner"),
     "face": ("1779400202112-f1661a4c8637", "Close view of a young blonde woman with clear skin", (.56, .265, 5.4), (.56, .285, 4), "dinner"),
     "suit": ("1584273143981-41c073dfe8f8", "Woman with a fringe in a navy trouser suit", (.473, .23, 3.2), (.49, .88, 2.4), "work"),
@@ -28,12 +29,12 @@ W = {  # name: (photo, what it shows, first view, last view, colour set from hee
     "roll": ("1614786269829-d24616faf56d", "Smiling blonde woman in a black suit and roll-neck", (.49, .22, 3.4), (.5, .88, 2.8), "dinner"),
     "sleek": ("1772631943182-40f7dd301ab1", "Woman with long sleek black hair over one shoulder", (.52, .34, 1.7), (.45, .66, 1.5), "work"),
     "red": ("1524550158212-33f2ff985344", "Smiling woman with long copper red hair among fir trees", (.5, .42, 1.6), (.52, .6, 1.4), "wedding"),
-    "curls": ("1611590027211-b954fd027b51", "Profile of a woman with full dark curls", (.5, .4, 1.4), (.45, .62, 1.3), "wedding"),
+    "curls": ("1611590027211-b954fd027b51", "Profile of a woman with full dark curls", (.6, .42, 1.12), (.5, .62, 1.12), "wedding"),
     "chestnut": ("1566039262729-6d0a74e80cce", "Woman with long glossy chestnut curls", (.5, .32, 1.6), (.5, .66, 1.4), "gym"),
     "flip": ("1583843364289-0d1b2978874c", "Woman tossing long blonde hair across her face", (.5, .38, 1.6), (.6, .56, 1.5), "dinner"),
 }
 PAGES = {
-    "about": "blazer", "contact": "breeze", "faq": "suit", "guides": "roll", "404": "heels",
+    "about": "whole", "contact": "breeze", "faq": "suit", "guides": "roll", "404": "heels",
     "author/shaheen-arif/index": "suit", "blog/index": "roll",
     "blog/affordable-human-hair-wigs-for-everyday-wear": "bob", "blog/best-facial-cleansing-devices": "face",
     "blog/best-hair-extensions-for-thin-hair-growth": "bride", "blog/best-heated-hair-brush": "breeze",
@@ -116,7 +117,7 @@ def restyle(s, slug):
     main = re.sub(r'^\s*<p><a href="https://womenstyle\.win/">WomenStyle</a></p>', "", main)
     main = re.sub(r'<span class="eyebrow">[^<]*</span>', "", main)
     main = re.sub(r'<figure class="hero-image">(?:(?!</figure>).)*?og-image\.jpg.*?</figure>', "", main, flags=re.S)
-    main = re.sub(r'<span class="pick-cta">[^<]*</span>', '<span class="pick-cta">See price</span>', main)
+    main = re.sub(r'<span class="pick-cta">[^<]*</span>', '<span class="pick-cta">View product</span>', main)
     main = re.sub(r"(<table\b.*?</table>)", r'<div class="scroll" tabindex="0" role="region" aria-label="Table, scroll sideways">\1</div>', main, flags=re.S)
     widget = re.search(r'\s*<script async src="https://chambelli\.getservices\.ai/widget\.js"[^>]*></script>\s*', main)
     if widget:  # the product row goes under the page, not above the heading
