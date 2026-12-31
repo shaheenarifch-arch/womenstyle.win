@@ -12,7 +12,7 @@ import html
 import pathlib
 import re
 
-V = "1"
+V = "2"
 MARK = "heel-pages.css"
 W = {  # name: (photo, what it shows, first view, last view, colour set from heel.css)
     "bob": ("1779400202112-f1661a4c8637", "Young blonde woman with a sleek bob in a black blazer dress", (.56, .27, 4.4), (.56, .4, 2.2), "dinner"),

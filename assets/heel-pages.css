@@ -23,7 +23,7 @@
 .in main li{margin:0 0 8px}
 .in main a{text-underline-offset:3px;text-decoration-thickness:1px}
 .in main a:hover{color:var(--deep)}
-.in main .lede,.in main p.lead{font-size:21px;line-height:1.5;max-width:none}
+.in main .lede,.in main p.lead{font-size:21px;line-height:1.5;max-width:none;margin:0 0 20px}
 .in main img{max-width:100%;height:auto}
 .in main figure{margin:26px 0}
 .in main figure img{width:100%!important;border-radius:0!important}
