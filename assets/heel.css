@@ -25,7 +25,7 @@
 
 .hh .body-map{position:sticky;top:0;height:100vh;padding:20px 0 20px 20px;display:flex;flex-direction:column;gap:16px;align-self:start}
 .hh .mini{position:relative;width:64px;height:210px;overflow:hidden;background:var(--wash)}
-.hh .mini img{width:64px;height:210px;object-fit:cover}
+.hh .mini img:not(.prop){width:64px;height:210px;object-fit:cover}
 .hh .mini i{position:absolute;border:2px solid var(--deep);background:rgba(255,255,255,.12);box-shadow:0 0 0 300px rgba(255,255,255,.45)}
 .hh .going{display:grid;font-size:14px;color:var(--soft)}
 .hh .going select{font:600 15px "Albert Sans",sans-serif;color:var(--deep);border:0;border-bottom:2px solid var(--deep);background:none;padding:6px 0;min-height:40px;width:94px;cursor:pointer}
