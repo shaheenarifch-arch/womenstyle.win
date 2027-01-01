@@ -100,7 +100,7 @@ function pick(w,save){
   all('.who button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.w===w)});
   blur();
   var im=new Image(),src=url(WOM[w].id,'w=1000&q=78');
-  im.onload=function(){if(who!==w)return;base.src=src;base.alt=WOM[w].alt;cam=region(at,box());draw();settle()};
+  im.onload=function(){if(who!==w)return;base.src=src;base.alt=sharp.alt=mini.alt=WOM[w].alt;cam=region(at,box());draw();settle()};
   im.src=src;
   mini.src=url(WOM[w].id,'w=260&q=70');mini.style.objectPosition=clamp((WOM[w].cx*210*WOM[w].ar-32)/(210*WOM[w].ar-64),0,1)*100+'% 50%';
   stops.forEach(sortStop);
